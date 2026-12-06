@@ -33,7 +33,11 @@ jobs:
         run: |
           rm /usr/local/bin/2to3 || true  # rm MacOS default link
           ( brew upgrade python || brew install python ) || ( brew unlink python && brew link python ) 
-          brew install --HEAD ./Formula/*.rb
+          brew install --HEAD $(basename -s .rb Formula/*.rb | sed 's|^|ddelange/brewformulae/|')
+
+      - name: Install casks
+        if: runner.os == 'macOS'
+        run: brew install --cask $(basename -s .rb Casks/*.rb | sed 's|^|ddelange/brewformulae/|')
           
       - name: Trigger automerge
         uses: peter-evans/repository-dispatch@v3
