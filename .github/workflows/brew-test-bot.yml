@@ -33,7 +33,8 @@ jobs:
         run: |
           rm /usr/local/bin/2to3 || true  # rm MacOS default link
           ( brew upgrade python || brew install python ) || ( brew unlink python && brew link python ) 
-          brew tap homebrew-ffmpeg/ffmpeg  # yt dependency, third party taps need an explicit tap
+          brew tap homebrew-ffmpeg/ffmpeg  # yt dependency
+          brew trust --tap homebrew-ffmpeg/ffmpeg ddelange/brewformulae
           brew install --HEAD $(basename -s .rb Formula/*.rb | sed 's|^|ddelange/brewformulae/|')
 
       - name: Install casks
