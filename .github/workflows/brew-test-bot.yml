@@ -20,14 +20,7 @@ jobs:
     steps:
       - name: Set up Homebrew
         id: setup
-        uses: Homebrew/actions/setup-homebrew@master
-
-      - name: Cache gems
-        uses: actions/cache@v2
-        with:
-          path: ${{steps.setup.outputs.gems-path}}
-          key: ${{runner.os}}-rubygems-${{steps.setup.outputs.gems-hash}}
-          restore-keys: ${{runner.os}}-rubygems-
+        uses: Homebrew/actions/setup-homebrew@main
 
       # https://github.com/Homebrew/homebrew-test-bot/issues/498
       # - name: Check formulae
@@ -43,7 +36,7 @@ jobs:
           brew install --HEAD ./Formula/*.rb
           
       - name: Trigger automerge
-        uses: peter-evans/repository-dispatch@v1
+        uses: peter-evans/repository-dispatch@v3
         with:
           token: ${{ secrets.TOKEN }}
           event-type: checks-complete
