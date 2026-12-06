@@ -20,14 +20,7 @@ jobs:
     steps:
       - name: Set up Homebrew
         id: setup
-        uses: Homebrew/actions/setup-homebrew@master
-
-      - name: Cache gems
-        uses: actions/cache@v2
-        with:
-          path: ${{steps.setup.outputs.gems-path}}
-          key: ${{runner.os}}-rubygems-${{steps.setup.outputs.gems-hash}}
-          restore-keys: ${{runner.os}}-rubygems-
+        uses: Homebrew/actions/setup-homebrew@main
 
       # https://github.com/Homebrew/homebrew-test-bot/issues/498
       # - name: Check formulae
@@ -40,10 +33,17 @@ jobs:
         run: |
           rm /usr/local/bin/2to3 || true  # rm MacOS default link
           ( brew upgrade python || brew install python ) || ( brew unlink python && brew link python ) 
-          brew install --HEAD ./Formula/*.rb
+          brew tap homebrew-ffmpeg/ffmpeg  # yt dependency
+          brew trust --tap homebrew-ffmpeg/ffmpeg ddelange/brewformulae
+          brew install --HEAD $(basename -s .rb Formula/*.rb | sed 's|^|ddelange/brewformulae/|')
+
+      - name: Install casks
+        if: runner.os == 'macOS'
+        run: brew install --cask $(basename -s .rb Casks/*.rb | sed 's|^|ddelange/brewformulae/|')
           
       - name: Trigger automerge
-        uses: peter-evans/repository-dispatch@v1
+        continue-on-error: true  # needs a valid TOKEN PAT secret, GITHUB_TOKEN dispatches don't trigger workflows
+        uses: peter-evans/repository-dispatch@v3
         with:
           token: ${{ secrets.TOKEN }}
           event-type: checks-complete
