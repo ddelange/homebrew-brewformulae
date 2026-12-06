@@ -1,18 +1,25 @@
 cask "spek" do
-  version "0.8.2.3"
-  sha256 "6426c4c34ac8bcb2fa1020cb295e3c105ca912c853cbbe84d1d196a32bba361b"
+  version "0.8.5-1"
+  sha256 "13ba251fc70f1d7183fabc69948e6b564301768b526ca12082a3d1ecc70f93a5"
 
-  url "https://github.com/withmorten/spek-alternative/releases/download/#{version}/spek-alternative-#{version}.dmg"
+  url "https://github.com/ddelange/spek/releases/download/v#{version}/Spek.dmg"
   name "Spek"
-  desc "Acoustic spectrum analyzer"
-  homepage "https://github.com/withmorten/spek-alternative"
+  desc "Acoustic spectrum analyser"
+  homepage "https://github.com/ddelange/spek"
 
   livecheck do
     url :url
     strategy :github_latest
   end
 
+  depends_on arch: :arm64
+  depends_on macos: ">= :tahoe"
+
   app "Spek.app"
 
-  zap trash: "~/Library/Saved Application State/org.spek-project.savedState"
+  zap trash: [
+    "~/.config/spek",
+    "~/Library/Preferences/org.spek-project.plist",
+    "~/Library/Saved Application State/org.spek-project.savedState",
+  ]
 end
