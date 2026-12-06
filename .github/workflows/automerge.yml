@@ -1,25 +1,25 @@
 name: automerge
 on:
-  # trigger when checks complete (manually triggered as final step of CI workflow)
-  repository_dispatch:
-    types: [checks-complete]
-  # trigger when checks already passed and a required review is submitted
-  pull_request_review:
-    types: [submitted]
-  # trigger when draft PR is converted to PR, or labels change, or base branch is updated (synchronize)
   pull_request:
-    types: [ready_for_review, labeled, unlabeled, synchronize]
+    types: [opened, reopened, ready_for_review, labeled, unlabeled]
+
+permissions:
+  contents: write
+  pull-requests: write
 
 jobs:
   automerge:
+    if: github.event.pull_request.user.login == 'ddelange' && !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
-      - name: automerge
-        uses: pascalgn/automerge-action@v0.14.3
+      # native auto-merge: GitHub squash merges once required checks pass, so no PAT is needed
+      - run: |
+          if [ "$HOLD" = true ]; then
+            gh pr merge --disable-auto "$PR" || true
+          else
+            gh pr merge --auto --squash "$PR"
+          fi
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # provided by Workflow runner
-          MERGE_FILTER_AUTHOR: ddelange  # or simply MERGE_FORKS: false
-          MERGE_METHOD: squash
-          MERGE_LABELS: '!WIP,!do not merge'  # merge the PR when branch protection allows it (checks, reviews, draft, ...)
-          UPDATE_LABELS: ''  # update with base branch when base has "Require branches to be up to date before merging"
-          MERGE_DELETE_BRANCH: true
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+          HOLD: ${{ contains(github.event.pull_request.labels.*.name, 'WIP') || contains(github.event.pull_request.labels.*.name, 'do not merge') }}
