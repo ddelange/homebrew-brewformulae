@@ -22,7 +22,8 @@ jobs:
         id: setup
         uses: Homebrew/actions/setup-homebrew@main
 
-      - run: brew trust --tap ddelange/brewformulae
+      # removes the hosted runner's preinstalled packages that brew doctor flags, and trusts this tap
+      - run: brew test-bot --only-cleanup-before
 
       # brew config and brew doctor
       - run: brew test-bot --only-setup
