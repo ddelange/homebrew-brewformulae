@@ -7,10 +7,9 @@ Homebrew only loads formulae and casks that you trust, so trust each one before 
 ## [yt](https://github.com/ddelange/yt)
 
 Fine tuning the use of youtube-dl / yt-dlp for audio and videophiles.
-It depends on the ffmpeg formula from the [homebrew-ffmpeg](https://github.com/homebrew-ffmpeg/homebrew-ffmpeg) tap, so trust that one too.
 
 ```bash
-brew trust --formula ddelange/brewformulae/yt homebrew-ffmpeg/ffmpeg/ffmpeg
+brew trust --formula ddelange/brewformulae/yt
 brew install ddelange/brewformulae/yt
 ```
 
