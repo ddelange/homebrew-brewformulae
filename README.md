@@ -1,13 +1,39 @@
 # ddelange/brewformulae
 
-My [tap](https://docs.brew.sh/Taps) repo for brew formulae.
+My [tap](https://docs.brew.sh/Taps) for Homebrew formulae and casks.
+Homebrew only loads formulae and casks that you trust, so trust each one before installing it.
 
 
-## How do I install these formulae?
+## [yt](https://github.com/ddelange/yt)
 
-In one line: `brew install ddelange/brewformulae/<formula>`
+Fine tuning the use of youtube-dl / yt-dlp for audio and videophiles.
+It depends on the ffmpeg formula from the [homebrew-ffmpeg](https://github.com/homebrew-ffmpeg/homebrew-ffmpeg) tap, so trust that one too.
 
-Or `brew tap ddelange/brewformulae` and then `brew install <formula>`.
+```bash
+brew trust --formula ddelange/brewformulae/yt homebrew-ffmpeg/ffmpeg/ffmpeg
+brew install ddelange/brewformulae/yt
+```
+
+
+## [spek](https://github.com/ddelange/spek)
+
+Acoustic spectrum analyser, built natively for Apple Silicon.
+It is ad hoc signed but not notarized, so approve its first launch under System Settings › Privacy & Security › Open Anyway.
+
+```bash
+brew trust --cask ddelange/brewformulae/spek
+brew install --cask ddelange/brewformulae/spek
+```
+
+
+## [youtube-dl](https://github.com/ytdl-org/youtube-dl)
+
+Download YouTube videos from the command line, installed from the latest commit.
+
+```bash
+brew trust --formula ddelange/brewformulae/youtube-dl
+brew install --HEAD ddelange/brewformulae/youtube-dl
+```
 
 
 ## Documentation
@@ -15,5 +41,3 @@ Or `brew tap ddelange/brewformulae` and then `brew install <formula>`.
 `brew help`, `man brew` or check [Homebrew's documentation](https://docs.brew.sh).
 
 This repo was generated with `brew tap-new`.
-
-Tip: this GitHub repo was briefly called `homebrew-brewformulae`, as brew looks for this prefix. However, renaming instates an internal redirect, so brew will pick it up despite not having the `homebrew-` prefix.
