@@ -22,21 +22,21 @@ jobs:
         id: setup
         uses: Homebrew/actions/setup-homebrew@main
 
-      # https://github.com/Homebrew/homebrew-test-bot/issues/498
-      # - name: Check formulae
-      #   run: brew test-bot
+      - run: brew trust --tap ddelange/brewformulae
+
+      # brew config and brew doctor
+      - run: brew test-bot --only-setup
+
+      # brew style, readall and audit of the whole tap
+      - run: brew test-bot --only-tap-syntax
+
       - name: Install formulae
         env:
           HOMEBREW_NO_INSTALL_CLEANUP: 1
           HOMEBREW_NO_AUTO_UPDATE: 1
           HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
-        run: |
-          rm /usr/local/bin/2to3 || true  # rm MacOS default link
-          ( brew upgrade python || brew install python ) || ( brew unlink python && brew link python ) 
-          brew tap homebrew-ffmpeg/ffmpeg  # yt dependency
-          brew trust --tap homebrew-ffmpeg/ffmpeg ddelange/brewformulae
-          brew install --HEAD $(basename -s .rb Formula/*.rb | sed 's|^|ddelange/brewformulae/|')
+        run: basename -s .rb Formula/*.rb | sed 's|^|ddelange/brewformulae/|' | xargs brew install --HEAD
 
       - name: Install casks
         if: runner.os == 'macOS'
-        run: brew install --cask $(basename -s .rb Casks/*.rb | sed 's|^|ddelange/brewformulae/|')
+        run: basename -s .rb Casks/*.rb | sed 's|^|ddelange/brewformulae/|' | xargs brew install --cask
